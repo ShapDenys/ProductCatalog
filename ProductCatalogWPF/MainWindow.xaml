@@ -190,7 +190,7 @@
                             <TextBox x:Name="newColorTextBox" Grid.Row="5" Grid.Column="1" Margin="0,0,0,8" />
                         </Grid>
                         <TextBlock x:Name="newFeedbackLabel" Foreground="Firebrick" TextWrapping="Wrap" Margin="0,0,0,8" />
-                        <Button Content="Add element" HorizontalAlignment="Right" Padding="12,5" />
+                        <Button x:Name="newAddButton" Content="Add element" HorizontalAlignment="Right" Padding="12,5" />
                     </StackPanel>
                 </GroupBox>
                     </StackPanel>

@@ -1,4 +1,5 @@
 ﻿using ProductCatalog;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -8,16 +9,16 @@ namespace ProductCatalogWPF
 {
     public partial class MainWindow : Window
     {
-        private readonly List<Product> _products;
         private Product? _selectedProduct;
-
+        private ObservableCollection<Product> _products;
         public double WarehouseTotal { get; }
 
         public MainWindow()
         {
+
             InitializeComponent();
 
-            _products = new List<Product>
+            _products = new ObservableCollection<Product>
             {
                 new Product { Name = "Prebuild PC", Price = 2499.99, Category = 'C', Quantity = 3 },
                 new Parts { Name = "Motherboard", Price = 155.99, Category = 'P', Quantity = 5, Producer = "MSI" },
@@ -108,6 +109,18 @@ namespace ProductCatalogWPF
             {
                 SetFeedback(ex.Message, isError: true);
             }
+        }
+
+        private void AddProductButton_Click(object sender, RoutedEventArgs e)
+        {
+            string type = newTypeComboBox.SelectedItem as string;
+            string name = newNameTextBox.Text.Trim();
+            double price = double.TryParse(newPriceTextBox.Text, out var p) ? p : -1;
+            uint quantity = uint.TryParse(newQuantityTextBox.Text, out var q) ? q : 0;
+
+            var newProduct = new Product { Name = name, Price = price, Category = type[0], Quantity = quantity };
+            _products.Add(newProduct);
+            productsListBox.SelectedItem = newProduct;
         }
 
         private static void UpdateEditorBindingSource(TextBox textBox)
