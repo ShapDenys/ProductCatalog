@@ -1,8 +1,8 @@
 ﻿using ProductCatalog;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Media;
+
 
 namespace ProductCatalogWPF
 {
@@ -29,22 +29,19 @@ namespace ProductCatalogWPF
             productsListBox.ItemsSource = _products;
         }
 
-        private void ProductsListBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        private void ProductsListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             _selectedProduct = productsListBox.SelectedItem as Product;
             productDetailsPanel.DataContext = _selectedProduct;
             LoadProductIntoEditor();
             selectedProductGroupBox.IsEnabled = _selectedProduct is not null;
             saveButton.IsEnabled = _selectedProduct is not null;
-            cancelButton.IsEnabled = _selectedProduct is not null;
             producerTextBox.IsEnabled = _selectedProduct is Parts or Service;
             colorTextBox.IsEnabled = _selectedProduct is Accessory;
         }
 
         private void LoadProductIntoEditor()
         {
-            UpdateEditorBindingsTarget();
-
             if (_selectedProduct is null)
             {
                 categoryComboBox.SelectedItem = null;
@@ -113,25 +110,9 @@ namespace ProductCatalogWPF
             }
         }
 
-        private void CancelButton_Click(object sender, RoutedEventArgs e)
-        {
-            LoadProductIntoEditor();
-            SetFeedback("Changes cancelled.", isError: false);
-        }
-
         private static void UpdateEditorBindingSource(TextBox textBox)
         {
             textBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-        }
-
-        private void UpdateEditorBindingsTarget()
-        {
-            nameTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateTarget();
-            priceTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateTarget();
-            quantityTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateTarget();
-            stockValueTextBlock.GetBindingExpression(TextBlock.TextProperty)?.UpdateTarget();
-            producerTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateTarget();
-            colorTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateTarget();
         }
 
         private void SetFeedback(string message, bool isError)
