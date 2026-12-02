@@ -125,7 +125,9 @@
                     <Border BorderBrush="#D0D0D0" BorderThickness="1" Padding="12">
                         <StackPanel>
                             <TextBlock Text="Name" FontWeight="Bold" />
-                            <TextBox x:Name="nameTextBox" Margin="0,0,0,10" />
+                            <TextBox x:Name="nameTextBox"
+                                     Text="{Binding Name, ValidatesOnExceptions=True}"
+                                     Margin="0,0,0,10" />
                             <TextBlock Text="Category" FontWeight="Bold" />
                             <ComboBox x:Name="categoryComboBox"
                                       SelectedValuePath="Content"
@@ -136,15 +138,15 @@
                                 <ComboBoxItem Content="A" />
                             </ComboBox>
                             <TextBlock Text="Price" FontWeight="Bold" />
-                            <TextBox x:Name="priceTextBox" Margin="0,0,0,10" ToolTip="{Binding (Validation.Errors)[0].ErrorContent}" />
+                            <TextBox x:Name="priceTextBox" Text="{Binding Price, ValidatesOnExceptions=True}" Margin="0,0,0,10" ToolTip="{Binding (Validation.Errors)[0].ErrorContent, RelativeSource={RelativeSource Self}}" />
                             <TextBlock Text="Quantity" FontWeight="Bold" />
-                            <TextBox x:Name="quantityTextBox" Margin="0,0,0,10" ToolTip="{Binding (Validation.Errors)[0].ErrorContent}" />
+                            <TextBox x:Name="quantityTextBox" Text="{Binding Quantity, ValidatesOnExceptions=True}" Margin="0,0,0,10" ToolTip="{Binding (Validation.Errors)[0].ErrorContent, RelativeSource={RelativeSource Self}}" />
                             <TextBlock Text="Stock value" FontWeight="Bold" />
-                            <TextBlock x:Name="stockValueTextBlock" Margin="0,0,0,10" />
+                            <TextBlock x:Name="stockValueTextBlock" Text="{Binding StockValue, StringFormat={}{0:C}}" Margin="0,0,0,10" />
                             <TextBlock x:Name="producerLabel" Text="Producer (Parts/Service only)" FontWeight="Bold" />
-                            <TextBox x:Name="producerTextBox" IsEnabled="False" Margin="0,0,0,10" />
+                            <TextBox x:Name="producerTextBox" Text="{Binding Producer, ValidatesOnExceptions=True}" IsEnabled="False" Margin="0,0,0,10" />
                             <TextBlock x:Name="colorLabel" Text="Color (Accessory only)" FontWeight="Bold" />
-                            <TextBox x:Name="colorTextBox" IsEnabled="False" Margin="0,0,0,10" />
+                            <TextBox x:Name="colorTextBox" Text="{Binding Color, ValidatesOnExceptions=True}" IsEnabled="False" Margin="0,0,0,10" />
                             <TextBlock x:Name="feedbackLabel"
                                        Foreground="Firebrick"
                                        TextWrapping="Wrap"

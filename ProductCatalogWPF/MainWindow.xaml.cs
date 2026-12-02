@@ -1,5 +1,7 @@
 ﻿using ProductCatalog;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Media;
 
 namespace ProductCatalogWPF
@@ -40,39 +42,16 @@ namespace ProductCatalogWPF
 
         private void LoadProductIntoEditor()
         {
+            UpdateEditorBindingsTarget();
+
             if (_selectedProduct is null)
             {
-                nameTextBox.Clear();
                 categoryComboBox.SelectedItem = null;
-                priceTextBox.Clear();
-                quantityTextBox.Clear();
-                stockValueTextBlock.Text = string.Empty;
-                producerTextBox.Clear();
-                colorTextBox.Clear();
                 feedbackLabel.Text = string.Empty;
                 return;
             }
 
-            nameTextBox.Text = _selectedProduct.Name;
             categoryComboBox.SelectedValue = _selectedProduct.Category.ToString();
-            priceTextBox.Text = _selectedProduct.Price.ToString("F2");
-            quantityTextBox.Text = _selectedProduct.Quantity.ToString();
-            stockValueTextBlock.Text = _selectedProduct.StockValue.ToString("C");
-            producerTextBox.Text = string.Empty;
-            if (_selectedProduct is Parts parts)
-            {
-                producerTextBox.Text = parts.Producer;
-            }
-            else if (_selectedProduct is Service service)
-            {
-                producerTextBox.Text = service.Producer;
-            }
-
-            colorTextBox.Text = string.Empty;
-            if (_selectedProduct is Accessory accessory)
-            {
-                colorTextBox.Text = accessory.Color;
-            }
             feedbackLabel.Text = string.Empty;
         }
 
@@ -109,22 +88,18 @@ namespace ProductCatalogWPF
 
             try
             {
-                _selectedProduct.Name = nameTextBox.Text.Trim();
                 _selectedProduct.Category = category[0];
-                _selectedProduct.Price = price;
-                _selectedProduct.Quantity = quantity;
+                UpdateEditorBindingSource(nameTextBox);
+                UpdateEditorBindingSource(priceTextBox);
+                UpdateEditorBindingSource(quantityTextBox);
 
-                if (_selectedProduct is Parts parts)
+                if (_selectedProduct is Parts or Service)
                 {
-                    parts.Producer = producerTextBox.Text.Trim();
+                    UpdateEditorBindingSource(producerTextBox);
                 }
-                else if (_selectedProduct is Service service)
+                else if (_selectedProduct is Accessory)
                 {
-                    service.Producer = producerTextBox.Text.Trim();
-                }
-                else if (_selectedProduct is Accessory accessory)
-                {
-                    accessory.Color = colorTextBox.Text.Trim();
+                    UpdateEditorBindingSource(colorTextBox);
                 }
 
                 productsListBox.Items.Refresh();
@@ -141,6 +116,21 @@ namespace ProductCatalogWPF
         {
             LoadProductIntoEditor();
             SetFeedback("Changes cancelled.", isError: false);
+        }
+
+        private static void UpdateEditorBindingSource(TextBox textBox)
+        {
+            textBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+        }
+
+        private void UpdateEditorBindingsTarget()
+        {
+            nameTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateTarget();
+            priceTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateTarget();
+            quantityTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateTarget();
+            stockValueTextBlock.GetBindingExpression(TextBlock.TextProperty)?.UpdateTarget();
+            producerTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateTarget();
+            colorTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateTarget();
         }
 
         private void SetFeedback(string message, bool isError)
