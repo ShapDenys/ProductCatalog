@@ -34,6 +34,7 @@ namespace ProductCatalogWPF
             _selectedProduct = productsListBox.SelectedItem as Product;
             productDetailsPanel.DataContext = _selectedProduct;
             LoadProductIntoEditor();
+            selectedProductGroupBox.IsEnabled = _selectedProduct is not null;
             saveButton.IsEnabled = _selectedProduct is not null;
             cancelButton.IsEnabled = _selectedProduct is not null;
             producerTextBox.IsEnabled = _selectedProduct is Parts or Service;
