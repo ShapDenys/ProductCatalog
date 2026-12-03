@@ -43,6 +43,10 @@ namespace ProductCatalogWPF
             colorTextBox.IsEnabled = _selectedProduct is Accessory;
         }
 
+        /// <summary>
+        /// Loads the selected product's category into the editor and clears feedback.
+        /// </summary>
+        /// <remarks>Clears the category selection and feedback when no product is selected.</remarks>
         private void LoadProductIntoEditor()
         {
             if (_selectedProduct is null)
@@ -125,7 +129,7 @@ namespace ProductCatalogWPF
                 return;
             }
 
-            bool isProducerType = selectedType is "Part" or "Service";
+            bool isProducerType = selectedType is "Part" or "Service"; 
             bool isAccessory = selectedType == "Accessory";
             SetNewProductInputsEnabled(
                 commonEnabled: true,
@@ -220,12 +224,19 @@ namespace ProductCatalogWPF
         {
             newNameTextBox.Clear();
             newPriceTextBox.Clear();
-            newCategoryComboBox.SelectedIndex = -1;
+            newCategoryComboBox.SelectedIndex = -1; // Clear the selection of the ComboBox
             newQuantityTextBox.Clear();
             newProducerTextBox.Clear();
             newColorTextBox.Clear();
             newFeedbackLabel.Text = string.Empty;
         }
+
+        /// <summary>
+        /// Sets the enabled state of the new product input controls.
+        /// </summary>
+        /// <param name="commonEnabled">Whether the common product input controls and the add button are enabled.</param>
+        /// <param name="producerEnabled">Whether the producer input is enabled.</param>
+        /// <param name="colorEnabled">Whether the color input is enabled.</param>
 
         private void SetNewProductInputsEnabled(bool commonEnabled, bool producerEnabled, bool colorEnabled)
         {
@@ -238,6 +249,12 @@ namespace ProductCatalogWPF
             newAddButton.IsEnabled = commonEnabled;
         }
 
+        /// <summary>
+        /// Updates the binding source from the text box's current text value.
+        /// Pushes the current values into the selected product
+        /// </summary>
+        /// <param name="textBox">The text box whose binding source is updated.</param>
+
         private static void UpdateEditorBindingSource(TextBox textBox)
         {
             textBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
@@ -248,6 +265,11 @@ namespace ProductCatalogWPF
             label.Text = message;
             label.Foreground = isError ? Brushes.Firebrick : Brushes.ForestGreen;
         }
+
+        /// <summary>
+        /// Raises the property changed notification for the specified property.
+        /// </summary>
+        /// <param name="propertyName">The name of the property that changed.</param>
 
         private void OnPropertyChanged(string propertyName)
         {
