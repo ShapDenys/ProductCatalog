@@ -1,5 +1,6 @@
 ﻿using ProductCatalog;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -7,11 +8,13 @@ using System.Windows.Media;
 
 namespace ProductCatalogWPF
 {
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window, INotifyPropertyChanged
     {
         private Product? _selectedProduct;
         private ObservableCollection<Product> _products;
-        public double WarehouseTotal { get; }
+        public double WarehouseTotal => Warehouse.CalculateTotalWarehouseValue(_products);
+
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         public MainWindow()
         {
@@ -26,7 +29,6 @@ namespace ProductCatalogWPF
                 new Accessory { Name = "Pink Catgirl-headphones for Tomasz", Price = 15.0, Category = 'A', Quantity = 10, Color = "#FFB7CE" }
             };
 
-            WarehouseTotal = Warehouse.CalculateTotalWarehouseValue(_products);
             productsListBox.ItemsSource = _products;
         }
 
@@ -63,25 +65,25 @@ namespace ProductCatalogWPF
 
             if (string.IsNullOrWhiteSpace(nameTextBox.Text))
             {
-                SetFeedback("Enter a name.", isError: true);
+                SetFeedback(feedbackLabel, "Enter a name.", isError: true);
                 return;
             }
 
             if (categoryComboBox.SelectedValue is not string category)
             {
-                SetFeedback("Select a category.", isError: true);
+                SetFeedback(feedbackLabel, "Select a category.", isError: true);
                 return;
             }
 
             if (!double.TryParse(priceTextBox.Text, out var price) || price < 0)
             {
-                SetFeedback("Enter a valid, non-negative price.", isError: true);
+                SetFeedback(feedbackLabel, "Enter a valid, non-negative price.", isError: true);
                 return;
             }
 
             if (!uint.TryParse(quantityTextBox.Text, out var quantity))
             {
-                SetFeedback("Enter a valid, non-negative quantity.", isError: true);
+                SetFeedback(feedbackLabel, "Enter a valid, non-negative quantity.", isError: true);
                 return;
             }
 
@@ -103,24 +105,137 @@ namespace ProductCatalogWPF
 
                 productsListBox.Items.Refresh();
                 LoadProductIntoEditor();
-                SetFeedback("Product saved successfully.", isError: false);
+                OnPropertyChanged(nameof(WarehouseTotal));
+                SetFeedback(feedbackLabel, "Product saved successfully.", isError: false);
             }
             catch (ArgumentException ex)
             {
-                SetFeedback(ex.Message, isError: true);
+                SetFeedback(feedbackLabel, ex.Message, isError: true);
             }
+        }
+
+        private void NewTypeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ClearNewProductInputs();
+
+            if (newTypeComboBox.SelectedItem is not ComboBoxItem selectedItem ||
+                selectedItem.Content is not string selectedType)
+            {
+                SetNewProductInputsEnabled(commonEnabled: false, producerEnabled: false, colorEnabled: false);
+                return;
+            }
+
+            bool isProducerType = selectedType is "Part" or "Service";
+            bool isAccessory = selectedType == "Accessory";
+            SetNewProductInputsEnabled(
+                commonEnabled: true,
+                producerEnabled: isProducerType,
+                colorEnabled: isAccessory);
         }
 
         private void AddProductButton_Click(object sender, RoutedEventArgs e)
         {
-            string type = newTypeComboBox.SelectedItem as string;
-            string name = newNameTextBox.Text.Trim();
-            double price = double.TryParse(newPriceTextBox.Text, out var p) ? p : -1;
-            uint quantity = uint.TryParse(newQuantityTextBox.Text, out var q) ? q : 0;
+            if (newTypeComboBox.SelectedItem is not ComboBoxItem typeItem ||
+                typeItem.Content is not string type)
+            {
+                SetFeedback(newFeedbackLabel, "Select a product type.", isError: true);
+                return;
+            }
 
-            var newProduct = new Product { Name = name, Price = price, Category = type[0], Quantity = quantity };
-            _products.Add(newProduct);
-            productsListBox.SelectedItem = newProduct;
+            string name = newNameTextBox.Text.Trim();
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                SetFeedback(newFeedbackLabel, "Enter a name.", isError: true);
+                return;
+            }
+
+            if (!double.TryParse(newPriceTextBox.Text, out var price) || price < 0)
+            {
+                SetFeedback(newFeedbackLabel, "Enter a valid, non-negative price.", isError: true);
+                return;
+            }
+
+            if (newCategoryComboBox.SelectedValue is not string category || category.Length == 0)
+            {
+                SetFeedback(newFeedbackLabel, "Select a category.", isError: true);
+                return;
+            }
+
+            if (!uint.TryParse(newQuantityTextBox.Text, out var quantity))
+            {
+                SetFeedback(newFeedbackLabel, "Enter a valid, non-negative quantity.", isError: true);
+                return;
+            }
+
+            try
+            {
+                Product newProduct = type switch
+                {
+                    "Product" => new Product
+                    {
+                        Name = name,
+                        Price = price,
+                        Category = category[0],
+                        Quantity = quantity
+                    },
+                    "Part" => new Parts
+                    {
+                        Name = name,
+                        Price = price,
+                        Category = category[0],
+                        Quantity = quantity,
+                        Producer = newProducerTextBox.Text.Trim()
+                    },
+                    "Service" => new Service
+                    {
+                        Name = name,
+                        Price = price,
+                        Category = category[0],
+                        Quantity = quantity,
+                        Producer = newProducerTextBox.Text.Trim()
+                    },
+                    "Accessory" => new Accessory
+                    {
+                        Name = name,
+                        Price = price,
+                        Category = category[0],
+                        Quantity = quantity,
+                        Color = newColorTextBox.Text.Trim()
+                    },
+                    _ => throw new ArgumentException($"Unsupported product type: {type}")
+                };
+
+                _products.Add(newProduct);
+                OnPropertyChanged(nameof(WarehouseTotal));
+                ClearNewProductInputs();
+                SetFeedback(newFeedbackLabel, "Product added successfully.", isError: false);
+            }
+            catch (ArgumentException ex)
+            {
+                SetFeedback(newFeedbackLabel, ex.Message, isError: true);
+            }
+        }
+
+        private void ClearNewProductInputs()
+        {
+            newNameTextBox.Clear();
+            newPriceTextBox.Clear();
+            newCategoryComboBox.SelectedIndex = -1;
+            newQuantityTextBox.Clear();
+            newProducerTextBox.Clear();
+            newColorTextBox.Clear();
+            newFeedbackLabel.Text = string.Empty;
+        }
+
+        private void SetNewProductInputsEnabled(bool commonEnabled, bool producerEnabled, bool colorEnabled)
+        {
+            newNameTextBox.IsEnabled = commonEnabled;
+            newPriceTextBox.IsEnabled = commonEnabled;
+            newCategoryComboBox.IsEnabled = commonEnabled;
+            newQuantityTextBox.IsEnabled = commonEnabled;
+            newProducerTextBox.IsEnabled = producerEnabled;
+            newColorTextBox.IsEnabled = colorEnabled;
+            newAddButton.IsEnabled = commonEnabled;
         }
 
         private static void UpdateEditorBindingSource(TextBox textBox)
@@ -128,10 +243,15 @@ namespace ProductCatalogWPF
             textBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
         }
 
-        private void SetFeedback(string message, bool isError)
+        private static void SetFeedback(TextBlock label, string message, bool isError)
         {
-            feedbackLabel.Text = message;
-            feedbackLabel.Foreground = isError ? Brushes.Firebrick : Brushes.ForestGreen;
+            label.Text = message;
+            label.Foreground = isError ? Brushes.Firebrick : Brushes.ForestGreen;
+        }
+
+        private void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

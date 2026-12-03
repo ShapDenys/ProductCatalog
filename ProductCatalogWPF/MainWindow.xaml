@@ -170,27 +170,35 @@
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <TextBlock Text="Type" FontWeight="Bold" Margin="0,0,10,8" />
-                            <ComboBox x:Name="newTypeComboBox" Grid.Column="1" SelectedIndex="0" Margin="0,0,0,8">
+                            <ComboBox x:Name="newTypeComboBox" Grid.Column="1" SelectedIndex="-1" SelectionChanged="NewTypeComboBox_SelectionChanged" Margin="0,0,0,8">
                                 <ComboBoxItem Content="Product" Tag="C" />
                                 <ComboBoxItem Content="Part" Tag="P" />
                                 <ComboBoxItem Content="Service" Tag="S" />
                                 <ComboBoxItem Content="Accessory" Tag="A" />
                             </ComboBox>
                             <TextBlock Text="Name" FontWeight="Bold" Grid.Row="1" Margin="0,0,10,8" />
-                            <TextBox x:Name="newNameTextBox" Grid.Row="1" Grid.Column="1" Margin="0,0,0,8" />
+                            <TextBox x:Name="newNameTextBox" Grid.Row="1" Grid.Column="1" IsEnabled="False" Margin="0,0,0,8" />
                             <TextBlock Text="Price" FontWeight="Bold" Grid.Row="2" Margin="0,0,10,8" />
-                            <TextBox x:Name="newPriceTextBox" Grid.Row="2" Grid.Column="1" Margin="0,0,0,8" />
-                            <TextBlock Text="Quantity" FontWeight="Bold" Grid.Row="3" Margin="0,0,10,8" />
-                            <TextBox x:Name="newQuantityTextBox" Grid.Row="3" Grid.Column="1" Margin="0,0,0,8" />
-                            <TextBlock x:Name="newProducerLabel" Text="Producer" FontWeight="Bold" Grid.Row="4" Margin="0,0,10,8" />
-                            <TextBox x:Name="newProducerTextBox" Grid.Row="4" Grid.Column="1" Margin="0,0,0,8" />
-                            <TextBlock x:Name="newColorLabel" Text="Color (#RRGGBB)" FontWeight="Bold" Grid.Row="5" Margin="0,0,10,8" />
-                            <TextBox x:Name="newColorTextBox" Grid.Row="5" Grid.Column="1" Margin="0,0,0,8" />
+                            <TextBox x:Name="newPriceTextBox" Grid.Row="2" Grid.Column="1" IsEnabled="False" Margin="0,0,0,8" />
+                            <TextBlock Text="Category" FontWeight="Bold" Grid.Row="3" Margin="0,0,10,8" />
+                            <ComboBox x:Name="newCategoryComboBox" Grid.Row="3" Grid.Column="1" SelectedValuePath="Content" IsEnabled="False" Margin="0,0,0,8">
+                                <ComboBoxItem Content="C" />
+                                <ComboBoxItem Content="P" />
+                                <ComboBoxItem Content="S" />
+                                <ComboBoxItem Content="A" />
+                            </ComboBox>
+                            <TextBlock Text="Quantity" FontWeight="Bold" Grid.Row="4" Margin="0,0,10,8" />
+                            <TextBox x:Name="newQuantityTextBox" Grid.Row="4" Grid.Column="1" IsEnabled="False" Margin="0,0,0,8" />
+                            <TextBlock x:Name="newProducerLabel" Text="Producer (Parts/Service only)" FontWeight="Bold" Grid.Row="5" Margin="0,0,10,8" />
+                            <TextBox x:Name="newProducerTextBox" Grid.Row="5" Grid.Column="1" IsEnabled="False" Margin="0,0,0,8" />
+                            <TextBlock x:Name="newColorLabel" Text="Color (#RRGGBB, Accessory only)" FontWeight="Bold" Grid.Row="6" Margin="0,0,10,8" />
+                            <TextBox x:Name="newColorTextBox" Grid.Row="6" Grid.Column="1" IsEnabled="False" Margin="0,0,0,8" />
                         </Grid>
                         <TextBlock x:Name="newFeedbackLabel" Foreground="Firebrick" TextWrapping="Wrap" Margin="0,0,0,8" />
-                        <Button x:Name="newAddButton" Content="Add element" HorizontalAlignment="Right" Padding="12,5" />
+                        <Button x:Name="newAddButton" Content="Add element" Click="AddProductButton_Click" IsEnabled="False" HorizontalAlignment="Right" Padding="12,5" />
                     </StackPanel>
                 </GroupBox>
                     </StackPanel>
