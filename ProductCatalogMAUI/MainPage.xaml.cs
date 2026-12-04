@@ -118,6 +118,17 @@ namespace ProductCatalogMAUI
         {
             if (ProductsCollectionView?.SelectedItem is Product selectedProduct)
             {
+                bool confirmed = await DisplayAlertAsync(
+                    "Remove product",
+                    $"Are you sure you want to remove '{selectedProduct.Name}'?",
+                    "Remove",
+                    "Cancel");
+
+                if (!confirmed)
+                {
+                    return;
+                }
+
                 allProducts.Remove(selectedProduct);
                 ProductsCollectionView.SelectedItem = null;
                 HideError();

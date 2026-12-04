@@ -149,9 +149,9 @@
                         Text="Remove product"
                         Clicked="OnClickRemoveProduct"
                         HorizontalOptions="Fill"
-                        BackgroundColor="Transparent"
-                        TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
-                        BorderColor="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray500}}"
+                        BackgroundColor="Red"
+                        TextColor="White"
+                        BorderColor="Red"
                         BorderWidth="1" />
                 <Button x:Name="DetailsBtn"
                         Grid.Column="1"
