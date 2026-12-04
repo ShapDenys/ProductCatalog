@@ -220,6 +220,33 @@ namespace ProductCatalogWPF
             }
         }
 
+        private void DeleteProductButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Button { DataContext: Product product })
+            {
+                return;
+            }
+
+            var result = MessageBox.Show(
+                $"Are you sure you want to delete \"{product.Name}\"?",
+                "Confirm Delete",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+            if (result != MessageBoxResult.Yes)
+            {
+                return;
+            }
+
+            if (_selectedProduct == product)
+            {
+                productsListBox.SelectedItem = null;
+            }
+
+            _products.Remove(product);
+            OnPropertyChanged(nameof(WarehouseTotal));
+        }
+
         private void ClearNewProductInputs()
         {
             newNameTextBox.Clear();

@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ProductCatalogWPF"
-         mc:Ignorable="d"
+        mc:Ignorable="d"
         Title="Product Catalog" Height="600" Width="1050">
     <Grid Margin="20">
         <Grid.RowDefinitions>
@@ -39,6 +39,7 @@
                         <ColumnDefinition Width="110*" />
                         <ColumnDefinition Width="100*" />
                         <ColumnDefinition Width="85*" />
+                        <ColumnDefinition Width="75" />
                     </Grid.ColumnDefinitions>
                             <TextBlock Text="Name" FontWeight="Bold" Padding="8" TextWrapping="NoWrap" />
                             <TextBlock Grid.Column="1" Text="Category" FontWeight="Bold" Padding="8" TextWrapping="NoWrap" />
@@ -47,6 +48,7 @@
                             <TextBlock Grid.Column="4" Text="Stock value" FontWeight="Bold" Padding="8" TextWrapping="NoWrap" />
                             <TextBlock Grid.Column="5" Text="Producer" FontWeight="Bold" Padding="8" TextWrapping="NoWrap" />
                             <TextBlock Grid.Column="6" Text="Color" FontWeight="Bold" Padding="8" TextWrapping="NoWrap" />
+                            <TextBlock Grid.Column="7" Text="" Padding="8" />
                         </Grid>
 
                         <ListBox x:Name="productsListBox"
@@ -73,6 +75,7 @@
                                         <ColumnDefinition Width="110*" />
                                         <ColumnDefinition Width="100*" />
                                         <ColumnDefinition Width="85*" />
+                                        <ColumnDefinition Width="75" />
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Text="{Binding Name}" Padding="8" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
                                     <TextBlock Grid.Column="1" Text="{Binding Category}" Padding="8" TextWrapping="NoWrap" />
@@ -103,6 +106,13 @@
                                             </Style>
                                         </Border.Style>
                                     </Border>
+                                    <Button Grid.Column="7"
+                                            Content="Delete"
+                                            Click="DeleteProductButton_Click"
+                                            Margin="4"
+                                            Padding="8,2"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center" />
                                 </Grid>
                             </Border>
                             </DataTemplate>
