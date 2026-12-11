@@ -30,7 +30,30 @@ namespace ProductCatalogWPF
                 new Accessory { Name = "Pink Catgirl-headphones for Tomasz", Price = 15.0, Category = 'A', Quantity = 10, Color = "#FFB7CE" }
             };
 
-            productsListBox.ItemsSource = _products;
+            ApplyCategoryFilter();
+        }
+
+        private void CategoryFilterComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_products is not null)
+            {
+                ApplyCategoryFilter();
+            }
+        }
+
+        private void ApplyCategoryFilter()
+        {
+            string? category = categoryFilterComboBox.SelectedItem is ComboBoxItem item
+                ? item.Content?.ToString()
+                : null;
+            Product? selectedProduct = productsListBox.SelectedItem as Product;
+            List<Product> filteredProducts = CategoryFilter.ByCategory(_products, category);
+
+            productsListBox.ItemsSource = filteredProducts;
+            if (selectedProduct is not null && filteredProducts.Contains(selectedProduct))
+            {
+                productsListBox.SelectedItem = selectedProduct;
+            }
         }
 
         private void ProductsListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -108,7 +131,7 @@ namespace ProductCatalogWPF
                     UpdateEditorBindingSource(colorTextBox);
                 }
 
-                productsListBox.Items.Refresh();
+                ApplyCategoryFilter();
                 LoadProductIntoEditor();
                 RefreshSummary();
                 SetFeedback(feedbackLabel, "Product saved successfully.", isError: false);
@@ -211,6 +234,7 @@ namespace ProductCatalogWPF
                 };
 
                 _products.Add(newProduct);
+                ApplyCategoryFilter();
                 RefreshSummary();
                 ClearNewProductInputs();
                 SetFeedback(newFeedbackLabel, "Product added successfully.", isError: false);
@@ -245,6 +269,7 @@ namespace ProductCatalogWPF
             }
 
             _products.Remove(product);
+            ApplyCategoryFilter();
             RefreshSummary();
         }
 

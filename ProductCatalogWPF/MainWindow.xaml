@@ -28,9 +28,23 @@
             <Grid Grid.Column="0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <Grid Background="#D9EAF7" Margin="0,0,0,2">
+                <ComboBox x:Name="categoryFilterComboBox"
+                          Grid.Row="0"
+                          SelectedIndex="0"
+                          SelectionChanged="CategoryFilterComboBox_SelectionChanged"
+                          Margin="0,0,0,8"
+                          HorizontalAlignment="Left"
+                          MinWidth="160">
+                    <ComboBoxItem Content="All" />
+                    <ComboBoxItem Content="C" />
+                    <ComboBoxItem Content="P" />
+                    <ComboBoxItem Content="S" />
+                    <ComboBoxItem Content="A" />
+                </ComboBox>
+                <Grid Grid.Row="1" Background="#D9EAF7" Margin="0,0,0,2">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="180*" />
                         <ColumnDefinition Width="85*" />
@@ -52,7 +66,7 @@
                         </Grid>
 
                         <ListBox x:Name="productsListBox"
-                                 Grid.Row="1"
+                                 Grid.Row="2"
                                  SelectionChanged="ProductsListBox_SelectionChanged"
                                  BorderThickness="0"
                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
