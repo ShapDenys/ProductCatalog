@@ -12,6 +12,7 @@ namespace ProductCatalogWPF
     {
         private Product? _selectedProduct;
         private ObservableCollection<Product> _products;
+        public int ProductCount => _products.Count;
         public double WarehouseTotal => Warehouse.CalculateTotalWarehouseValue(_products);
 
         public event PropertyChangedEventHandler? PropertyChanged;
@@ -109,7 +110,7 @@ namespace ProductCatalogWPF
 
                 productsListBox.Items.Refresh();
                 LoadProductIntoEditor();
-                OnPropertyChanged(nameof(WarehouseTotal));
+                RefreshSummary();
                 SetFeedback(feedbackLabel, "Product saved successfully.", isError: false);
             }
             catch (ArgumentException ex)
@@ -210,7 +211,7 @@ namespace ProductCatalogWPF
                 };
 
                 _products.Add(newProduct);
-                OnPropertyChanged(nameof(WarehouseTotal));
+                RefreshSummary();
                 ClearNewProductInputs();
                 SetFeedback(newFeedbackLabel, "Product added successfully.", isError: false);
             }
@@ -244,7 +245,7 @@ namespace ProductCatalogWPF
             }
 
             _products.Remove(product);
-            OnPropertyChanged(nameof(WarehouseTotal));
+            RefreshSummary();
         }
 
         private void ClearNewProductInputs()
@@ -297,6 +298,12 @@ namespace ProductCatalogWPF
         /// Raises the property changed notification for the specified property.
         /// </summary>
         /// <param name="propertyName">The name of the property that changed.</param>
+
+        private void RefreshSummary()
+        {
+            OnPropertyChanged(nameof(ProductCount));
+            OnPropertyChanged(nameof(WarehouseTotal));
+        }
 
         private void OnPropertyChanged(string propertyName)
         {

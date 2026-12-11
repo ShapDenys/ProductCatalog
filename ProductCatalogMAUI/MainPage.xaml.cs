@@ -26,6 +26,10 @@ namespace ProductCatalogMAUI
 
         }
 
+        /// <summary>
+        /// Loads and refreshes the product catalog when the page appears.
+        /// </summary>
+        /// <remarks>Stored products are loaded only when the page has not already been loaded.</remarks>
         protected async override void OnAppearing()
         {
             base.OnAppearing();

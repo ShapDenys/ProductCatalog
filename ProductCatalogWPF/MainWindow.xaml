@@ -214,11 +214,17 @@
             </Grid>
         </Grid>
 
-        <TextBlock Grid.Row="2"
-                   Margin="0,12,0,0"
-                   HorizontalAlignment="Right"
-                   FontSize="16"
-                   FontWeight="Bold"
-                   Text="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=WarehouseTotal, StringFormat='Warehouse value: {0:C}'}" />
+        <StackPanel Grid.Row="2"
+                    Margin="0,12,0,0"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <TextBlock Margin="0,0,20,0"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Text="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=ProductCount, StringFormat='Products: {0}'}" />
+            <TextBlock FontSize="16"
+                       FontWeight="Bold"
+                       Text="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=WarehouseTotal, StringFormat='Warehouse value: {0:C}'}" />
+        </StackPanel>
     </Grid>
 </Window>
