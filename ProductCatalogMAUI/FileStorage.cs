@@ -34,8 +34,17 @@ namespace ProductCatalogMAUI
             {
                 return new List<Product>();
             }
-            string json = await File.ReadAllTextAsync(filePath);
-            return JsonSerializer.Deserialize<IEnumerable<Product>>(json) ?? new List<Product>();
+
+            try
+            {
+                string json = await File.ReadAllTextAsync(filePath);
+                return JsonSerializer.Deserialize<IEnumerable<Product>>(json) ?? new List<Product>();
+            }
+            // If the JSON is invalid or cannot be deserialized, return an empty list instead of throwing an exception.
+            catch (JsonException)
+            {
+                return new List<Product>();
+            }
         }
     }
 }
